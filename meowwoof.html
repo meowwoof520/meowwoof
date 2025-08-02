@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>給最愛的女朋友 💜</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Microsoft JhengHei', cursive, sans-serif;
+            background: #f9f0ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            background-image: linear-gradient(to right, #e2c2ff, #f3e5ff);
+        }
+
+        #game-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 90%;
+            border: 3px solid #d8b4fe;
+        }
+
+        h1 {
+            color: #8a2be2;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        #game-area {
+            width: 100%;
+            height: 500px;
+            margin: 20px auto;
+            position: relative;
+            background: #fff9ff;
+            border: 3px dashed #c9a0ff;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 40px;
+            cursor: pointer;
+            animation: float 2s infinite ease-in-out;
+            user-select: none;
+            color: #ba55d3;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        #counter {
+            font-size: 22px;
+            color: #8a2be2;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        #romantic-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(138, 43, 226, 0.2);
+            max-width: 400px;
+            width: 80%;
+            z-index: 100;
+            animation: fadeIn 0.5s;
+            border: 3px solid #d8b4fe;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -40%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
+        #romantic-message h2 {
+            color: #8a2be2;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        #romantic-message p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        button {
+            background: #8a2be2;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #6a1b9a;
+            transform: translateY(-2px);
+        }
+
+        .catdog-title {
+            font-size: 3em;
+            margin-bottom: 10px;
+            color: #8a2be2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .kuromi-emoji {
+            font-size: 1.5em;
+            margin: 0 5px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <div class="catdog-title">喵汪小遊戲 <span class="kuromi-emoji">👿💜</span></div>
+        <h1>收集心心，解鎖驚喜！ <span class="kuromi-emoji">💟</span></h1>
+        <div id="game-area"></div>
+        <div id="counter">已收集心心: <span id="score">510</span>/520</div>
+    </div>
+
+    <div id="romantic-message" class="hidden">
+        <h2>送俾我最愛嘅女朋友 <span class="kuromi-emoji">🚺</span></h2>
+        <p>每次見到你，我個心都會怦怦咁跳。<br>
+        你喺我心目中係最靚嘅。<br>
+        我比任何人都愛你。<br><br>
+        <strong>你願唔願意永遠同我喺埋一齊？</strong> 💜</p>
+        <button onclick="resetGame()">再玩一次</button>
+    </div>
+
+    <script>
+        let score = 510; // Changed from 0 to 510
+        const gameArea = document.getElementById('game-area');
+        const scoreDisplay = document.getElementById('score');
+        const romanticMessage = document.getElementById('romantic-message');
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💜';
+            
+            const x = Math.random() * (gameArea.offsetWidth - 50);
+            const y = Math.random() * (gameArea.offsetHeight - 50);
+            
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            
+            heart.addEventListener('click', function() {
+                this.innerHTML = '💝';
+                this.style.transform = 'scale(1.8)';
+                this.style.opacity = '0';
+                
+                setTimeout(() => {
+                    gameArea.removeChild(this);
+                }, 300);
+                
+                score++;
+                scoreDisplay.textContent = score;
+                
+                if (score >= 520) { // Changed from 10 to 520
+                    setTimeout(showRomanticMessage, 500);
+                } else {
+                    setTimeout(createHeart, 300);
+                }
+            });
+            
+            gameArea.appendChild(heart);
+        }
+
+        function showRomanticMessage() {
+            romanticMessage.style.display = 'block';
+            gameArea.style.opacity = '0.3';
+        }
+
+        function resetGame() {
+            score = 510; // Changed from 0 to 510
+            scoreDisplay.textContent = score;
+            romanticMessage.style.display = 'none';
+            gameArea.style.opacity = '1';
+            gameArea.innerHTML = '';
+            createHeart();
+        }
+
+        // 開始遊戲
+        createHeart();
+    </script>
+</body>
+</html>
